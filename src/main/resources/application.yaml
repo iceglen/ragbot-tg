@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: ragbot
+  datasource:
+    url: ${RAG_PGVECTOR_JDBC_URL:jdbc:postgresql://localhost:5432/ragdb}
+    username: ${RAG_PGVECTOR_USER:user01}
+    password: ${RAG_PGVECTOR_PASSWORD:12345678}
+  ai:
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        schema-validation: true
+        max-document-batch-size: 10000
+    openai:
+      api-key: ${RAG_OPENAI_API_KEY:ollama}
+      base-url: ${RAG_OPENAI_BASE_URL:http://localhost:11434/}
+      chat:
+        options:
+          model: ${RAG_CHAT_MODEL:gpt-oss:20b}
+          reasoning-effort: high
+      embedding:
+        options:
+          model: ${RAG_EMBEDDING_MODEL:qwen3-embedding:latest}
+          dimensions: 1536
+config:
+  updates:
+    limit: 5
+    timeout: 5
+  telegram-access-token: ${TELEGRAM_ACCESS_TOKEN:dummy_token}
+  data-cron: ${RAG_DATA_CRON:0 0 0 15,28 * ?}
+  fandom-id: ${RAG_FANDOM_ID:thehungergames}
+  exclusions: ${RAG_EXCLUSIONS:gallery,novel,film,quotes,book,reviews,soundtrack,wiki,audiobook,faq,sandbox,trilogy}
+  content-exclusions: ${RAG_CONTENT_EXCLUSIONS:redirect to}
+  raw-data-dir: ${RAG_RAW_DATA_DIR:./data/raw}
+  clean-tmp-dir: ${RAG_CLEAN_TMP_DIR:./data/clean-tmp}
+  clean-data-dir: ${RAG_CLEAN_DATA_DIR:./data/clean}
+  dereferenced-data-dir: ${RAG_DEREFERENCED_DATA_DIR:./data/dereferenced}
+  filtered-data-dir: ${RAG_FILTERED_DATA_DIR:./data/filtered}
+  masked-data-dir: ${RAG_MASKED_DATA_DIR:./data/masked}
+  masked-mapping-file: ${RAG_MASKED_MAPPING_FILE:./data/masked-mapping.json}
+  replaced-data-dir: ${RAG_REPLACED_DATA_DIR:./data/replaced}
